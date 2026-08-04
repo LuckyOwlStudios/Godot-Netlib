@@ -62,7 +62,7 @@ func get_steam_id(peer_id: int) -> int:
 		return Steam.getSteamID()
 	# Host card on a client's machine
 	if peer_id == 1:
-		return Steam.getLobbyOwner(NetworkHandler.lobby_id)
+		return Steam.getLobbyOwner(get_lobby_id())
 	# Remote peers
 	var steam_peer = multiplayer.multiplayer_peer as SteamMultiplayerPeer
 	if steam_peer:
@@ -126,5 +126,5 @@ func _get_join_error(response: int) -> String:
 		_: return "Failed to join lobby (code %d)." % response
 
 func _on_steam_server_disconnected(result: int):
-	NetworkHandler.host_lobby()
+	host_lobby()
 	get_tree().change_scene_to_file("uid://cbltamrjpmf7k")
