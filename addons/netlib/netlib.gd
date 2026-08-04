@@ -1,22 +1,18 @@
 @tool
 extends EditorPlugin
 
-
+# Add autoloads here.
 func _enable_plugin() -> void:
-	# Add autoloads here.
 	pass
 
-
+# Remove autoloads here.
 func _disable_plugin() -> void:
-	# Remove autoloads here.
 	pass
 
-
+# Initialization of the plugin goes here.
 func _enter_tree() -> void:
-	# Initialization of the plugin goes here.
-	pass
+	add_autoload_singleton("NetworkHandler", "res://addons/netlib/network_handler.gd")
 
-
+# Clean-up of the plugin goes here.
 func _exit_tree() -> void:
-	# Clean-up of the plugin goes here.
-	pass
+	remove_autoload_singleton("NetworkHandler")

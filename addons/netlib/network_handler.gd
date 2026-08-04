@@ -1,4 +1,3 @@
-@icon("uid://c6p8iyfpu6y8s")
 extends Node
 ## [NetworkHandler] Autoload
 
